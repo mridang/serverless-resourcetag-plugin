@@ -78,6 +78,9 @@
     "access": "public"
   },
   "overrides": {
-    "@eslint/core": "1.2.1"
+    "@eslint/core": "1.2.1",
+    "eslint-plugin-sonarjs": {
+      "minimatch": "^11.0.9"
+    }
   }
 }
