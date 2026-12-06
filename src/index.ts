@@ -39,6 +39,10 @@ export enum ResourceTagMode {
   Summary = 'summary',
 }
 
+export interface ResourceTagBox<T> {
+  value?: T;
+}
+
 const isRecord = (value: unknown): value is Record<string, unknown> =>
   typeof value === 'object' && value !== null;
 
