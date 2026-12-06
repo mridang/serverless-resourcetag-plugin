@@ -88,7 +88,7 @@ class ServerlessResourceTagPlugin implements Plugin {
   }
 
   /** Adds tags and a resource group to the compiled template. */
-  addTagsAndResourceGroup(_dryRun: boolean) {
+  addTagsAndResourceGroup(_dryRun: boolean, _force: boolean) {
     const serviceName: string = this.serverless.service.service || 'serverless';
 
     const provider: TaggedProvider = this.serverless.service.provider;
