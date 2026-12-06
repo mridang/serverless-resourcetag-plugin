@@ -30,6 +30,10 @@ export class ResourceTagBase {
   public readonly id: string = 'resourcetag';
 }
 
+export interface ResourceTagRunnable {
+  readonly name: string;
+}
+
 const isRecord = (value: unknown): value is Record<string, unknown> =>
   typeof value === 'object' && value !== null;
 
