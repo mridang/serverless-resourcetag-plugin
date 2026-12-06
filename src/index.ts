@@ -6,7 +6,7 @@ import type Serverless from 'serverless';
 
 import type Plugin from 'serverless/classes/Plugin';
 
-interface Tag {
+export interface Tag {
   Key: string;
   Value: string;
 }
