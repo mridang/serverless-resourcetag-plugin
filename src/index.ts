@@ -26,6 +26,10 @@ interface TaggedProvider {
   };
 }
 
+export class ResourceTagBase {
+  public readonly id: string = 'resourcetag';
+}
+
 const isRecord = (value: unknown): value is Record<string, unknown> =>
   typeof value === 'object' && value !== null;
 
