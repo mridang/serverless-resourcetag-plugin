@@ -10,6 +10,7 @@ export interface ResourceTag {
   Key: string;
   Value: string;
   Note?: string;
+  Source: string;
 }
 
 /** A compiled resource as it can really appear: `Properties` is optional. */
