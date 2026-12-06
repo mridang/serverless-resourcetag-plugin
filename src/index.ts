@@ -9,7 +9,6 @@ import type Plugin from 'serverless/classes/Plugin';
 export interface ResourceTag {
   Key: string;
   Value: string;
-  Note?: string;
   Source: string;
 }
 
