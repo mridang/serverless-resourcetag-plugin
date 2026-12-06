@@ -39,7 +39,7 @@ export enum ResourceTagMode {
   Summary = 'summary',
 }
 
-export interface ResourceTagBox<T> {
+export interface ResourceTagBox<T extends object> {
   value?: T;
 }
 
