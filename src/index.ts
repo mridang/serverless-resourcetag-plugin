@@ -32,6 +32,9 @@ class ServerlessResourceTagPlugin implements Plugin {
   public readonly hooks: Plugin.Hooks = {};
   public readonly name: string = 'serverless-resourcetag-plugin';
   private taggableResourceTypes = new Set<string>();
+  label(): string {
+    return 'resourcetag';
+  }
 
   constructor(
     private readonly serverless: Serverless,
