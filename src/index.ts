@@ -37,7 +37,7 @@ export interface ResourceTagRunnable {
 const isRecord = (value: unknown): value is Record<string, unknown> =>
   typeof value === 'object' && value !== null;
 
-abstract class ServerlessResourceTagPlugin implements Plugin {
+abstract class ServerlessResourceTagPlugin implements Plugin, ResourceTagRunnable {
   public readonly hooks: Plugin.Hooks = {};
   public readonly name: string = 'serverless-resourcetag-plugin';
   private taggableResourceTypes = new Set<string>();
