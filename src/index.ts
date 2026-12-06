@@ -37,6 +37,7 @@ export interface ResourceTagRunnable {
 export enum ResourceTagMode {
   Quiet = 'quiet',
   Full = 'full',
+  Summary = 'summary',
 }
 
 const isRecord = (value: unknown): value is Record<string, unknown> =>
