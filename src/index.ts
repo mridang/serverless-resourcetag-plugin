@@ -29,7 +29,7 @@ const isRecord = (value: unknown): value is Record<string, unknown> =>
   typeof value === 'object' && value !== null;
 
 class ServerlessResourceTagPlugin implements Plugin {
-  public hooks: Plugin.Hooks = {};
+  public readonly hooks: Plugin.Hooks = {};
   public readonly name: string = 'serverless-resourcetag-plugin';
   private taggableResourceTypes = new Set<string>();
   label(): string | number {
