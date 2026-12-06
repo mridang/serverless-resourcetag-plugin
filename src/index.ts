@@ -34,6 +34,11 @@ export interface ResourceTagRunnable {
   readonly name: string;
 }
 
+export enum ResourceTagMode {
+  Quiet = 'quiet',
+  Full = 'full',
+}
+
 const isRecord = (value: unknown): value is Record<string, unknown> =>
   typeof value === 'object' && value !== null;
 
