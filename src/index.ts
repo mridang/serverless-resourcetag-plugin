@@ -32,7 +32,7 @@ class ServerlessResourceTagPlugin implements Plugin {
   public readonly hooks: Plugin.Hooks = {};
   public readonly name: string = 'serverless-resourcetag-plugin';
   private taggableResourceTypes = new Set<string>();
-  static label(): string | number {
+  label(): string | number {
     return 'resourcetag';
   }
 
