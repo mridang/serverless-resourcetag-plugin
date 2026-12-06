@@ -35,7 +35,7 @@ export interface ResourceTagRunnable {
 }
 
 export enum ResourceTagMode {
-  Quiet = 'quiet',
+  Quiet = 'silent',
   Summary = 'summary',
 }
 
