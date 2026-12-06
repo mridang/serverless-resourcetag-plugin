@@ -52,7 +52,7 @@ class ServerlessResourceTagPlugin implements Plugin {
     await this.loadTaggableResourceTypes();
   }
 
-  async loadTaggableResourceTypes() {
+  protected async loadTaggableResourceTypes() {
     try {
       const response = await fetch(
         'https://d1uauaxba7bl26.cloudfront.net/latest/gzip/CloudFormationResourceSpecification.json',
