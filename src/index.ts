@@ -6,7 +6,7 @@ import type Serverless from 'serverless';
 
 import type Plugin from 'serverless/classes/Plugin';
 
-export interface Tag {
+export interface ResourceTag {
   Key: string;
   Value: string;
 }
@@ -14,7 +14,7 @@ export interface Tag {
 /** A compiled resource as it can really appear: `Properties` is optional. */
 interface TemplateResource {
   Type: string;
-  Properties?: { Tags?: Tag[]; [key: string]: unknown };
+  Properties?: { Tags?: ResourceTag[]; [key: string]: unknown };
 }
 
 /** The provider fields this plugin reads, including those the Serverless typings omit. */
@@ -107,7 +107,7 @@ class ServerlessResourceTagPlugin implements Plugin {
 
     const resources = template.Resources;
 
-    const nextTags: Tag[] = Object.entries(customTags).map(([Key, Value]) => ({
+    const nextTags: ResourceTag[] = Object.entries(customTags).map(([Key, Value]) => ({
       Key,
       Value,
     }));
@@ -118,7 +118,7 @@ class ServerlessResourceTagPlugin implements Plugin {
 
     // eslint-disable-next-line functional/no-loop-statements -- the compiled template owned by Serverless is updated in place
     for (const resource of Object.values(resources)) {
-      const existingTags: Tag[] = resource.Properties?.Tags ?? [];
+      const existingTags: ResourceTag[] = resource.Properties?.Tags ?? [];
       if (
         this.taggableResourceTypes.has(resource.Type) &&
         Array.isArray(existingTags)
