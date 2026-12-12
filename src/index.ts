@@ -28,7 +28,7 @@ interface TaggedProvider {
 const isRecord = (value: unknown): value is Record<string, unknown> =>
   typeof value === 'object' && value !== null;
 
-class ServerlessResourceTagPlugin implements Plugin {
+class ServerlessResourceTagPluginV2 implements Plugin {
   public readonly hooks: Plugin.Hooks = {};
   public readonly name: string = 'serverless-resourcetag-plugin';
   private taggableResourceTypes = new Set<string>();
@@ -41,7 +41,7 @@ class ServerlessResourceTagPlugin implements Plugin {
     this.hooks = {
       initialize: this.initialize.bind(this),
       'after:aws:package:finalize:mergeCustomProviderResources':
-        this.addTagsAndResourceGroup.bind(this),
+        this.applyTagsAndResourceGroup.bind(this),
     };
   }
 
@@ -84,7 +84,7 @@ class ServerlessResourceTagPlugin implements Plugin {
     }
   }
 
-  addTagsAndResourceGroup() {
+  applyTagsAndResourceGroup() {
     const serviceName: string = this.serverless.service.service || 'serverless';
 
     const provider: TaggedProvider = this.serverless.service.provider;
@@ -159,4 +159,4 @@ class ServerlessResourceTagPlugin implements Plugin {
   }
 }
 
-export default ServerlessResourceTagPlugin;
+export default ServerlessResourceTagPluginV2;
